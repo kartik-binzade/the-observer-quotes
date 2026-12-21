@@ -1,0 +1,264 @@
+:root {
+  color-scheme: dark;
+  --background: #0e1114;
+  --card: hsl(250 5% 20%);
+  --card-border: hsl(0 0% 7%);
+  --text: hsl(0 0% 88%);
+  --muted: hsl(0 0% 58%);
+  --accent: hsl(0 0% 96%);
+  --frame-padding: 24px;
+  --photo-height: 150px;
+  font-family: "Lato", sans-serif;
+  background: var(--background);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 42px 16px 32px;
+  display: flex;
+  justify-content: center;
+  color: var(--accent);
+  background: var(--background);
+}
+
+button,
+[contenteditable="true"] {
+  font: inherit;
+}
+
+.app {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+.intro {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-family: "Noticia Text", Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.workspace {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The frame, including its outer margin, is the exported image. */
+.export-frame {
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--frame-padding);
+  background: var(--background);
+}
+
+.quote-card {
+  width: min(380px, calc(100vw - 80px));
+  overflow: hidden;
+  border: 3px solid var(--card-border);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 35%);
+}
+
+.photo {
+  position: relative;
+  height: var(--photo-height);
+  overflow: hidden;
+  background: linear-gradient(135deg, hsl(250 5% 13%), hsl(220 9% 25%));
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(to bottom, rgb(0 0 0 / 38%), transparent 65%);
+  pointer-events: none;
+}
+
+.card-body {
+  padding: 22px 26px 24px;
+}
+
+.quote {
+  min-height: 72px;
+  margin: 0;
+  color: var(--text);
+  font-family: "Noticia Text", Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 2.05;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  cursor: text;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+  text-align: center;
+}
+
+.author {
+  max-width: 100%;
+  margin: 0;
+  color: hsl(0 0% 92%);
+  font-family: "Lato", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+
+[contenteditable="true"]:focus {
+  outline: none;
+}
+
+[contenteditable="true"]:focus-visible {
+  border-radius: 2px;
+  box-shadow: 0 2px 0 hsl(0 0% 100% / 55%);
+}
+
+.export-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.download-button {
+  min-height: 40px;
+  padding: 10px 19px;
+  border: 1px solid hsl(0 0% 96%);
+  border-radius: 999px;
+  color: hsl(0 0% 8%);
+  background: hsl(0 0% 96%);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.download-button:hover:not(:disabled) {
+  border-color: hsl(0 0% 78%);
+  background: hsl(0 0% 78%);
+}
+
+.download-button:focus-visible {
+  outline: 2px solid hsl(0 0% 100%);
+  outline-offset: 3px;
+}
+
+.download-button-secondary {
+  border-color: hsl(0 0% 30%);
+  color: hsl(0 0% 90%);
+  background: hsl(0 0% 12%);
+}
+
+.download-button-secondary:hover:not(:disabled) {
+  border-color: hsl(0 0% 43%);
+  color: white;
+  background: hsl(0 0% 22%);
+}
+
+.download-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.status {
+  min-height: 18px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.editing-hint {
+  max-width: 420px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  body {
+    padding-top: 28px;
+  }
+
+  :root {
+    --frame-padding: 15px;
+    --photo-height: 132px;
+  }
+
+  .quote-card {
+    width: calc(100vw - 60px);
+  }
+
+  .card-body {
+    padding: 20px 21px 22px;
+  }
+
+  .quote {
+    font-size: 14px;
+    line-height: 1.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
