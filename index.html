@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0e1114">
+    <meta name="description" content="The Observer — a simple space to shape a thought into a shareable quote card.">
+    <meta property="og:title" content="The Observer — Quote Studio">
+    <meta property="og:description" content="Shape a thought into a shareable quote card.">
+    <meta property="og:type" content="website">
+    <title>The Observer — Quote Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@700&family=Noticia+Text:ital@1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <p class="eyebrow">THE OBSERVER</p>
+        <h1>Quote Studio</h1>
+        <p class="intro">A thought, given a little space.</p>
+      </header>
+
+      <section class="workspace" aria-label="Quote card editor">
+        <div id="frame" class="export-frame">
+          <article id="card" class="quote-card" aria-label="Quote card preview">
+            <div class="photo" aria-hidden="true">
+              <img
+                src="https://images.unsplash.com/photo-1610917551938-f77979b3eb6b?auto=format&fit=crop&w=800&q=85"
+                alt=""
+                crossorigin="anonymous"
+                referrerpolicy="no-referrer"
+              >
+            </div>
+
+            <div class="card-body">
+              <p
+                class="quote"
+                contenteditable="true"
+                role="textbox"
+                aria-label="Quote text. Edit this text directly."
+                aria-multiline="true"
+                spellcheck="true"
+                data-editor="quote"
+              >Someone else's success doesn't take anything away from yours. Their happiness doesn't make your life any less meaningful,
+and their achievements don't reduce your chances of achieving something yourself.</p>
+
+              <footer class="card-footer">
+                <p
+                  class="author"
+                  contenteditable="true"
+                  role="textbox"
+                  aria-label="Quote author. Edit this text directly."
+                  aria-multiline="false"
+                  spellcheck="false"
+                  data-editor="author"
+                >Kartik Binzade</p>
+              </footer>
+            </div>
+          </article>
+        </div>
+
+        <div class="export-controls" aria-label="Download quote card">
+          <button class="download-button" type="button" data-format="png">
+            <span>Download PNG</span>
+          </button>
+          <button class="download-button download-button-secondary" type="button" data-format="jpg">
+            <span>Download JPG</span>
+          </button>
+        </div>
+        <p id="export-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <p class="editing-hint">Select the quote or author to edit. Press Enter for a new line in the quote.</p>
+    </main>
+  </body>
+</html>
