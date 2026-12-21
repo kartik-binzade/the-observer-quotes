@@ -34,6 +34,7 @@ The page loads Google Fonts, the quote-card photograph from Unsplash, and html2c
 
 ~~~text
 .
+├── .gitignore
 ├── css/
 │   └── styles.css
 ├── js/
